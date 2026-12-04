@@ -1,0 +1,83 @@
+<!--
+title: Performance — HyperKool by Hayagreeva
+description: 3.2 kW removed by one HyperKool plate on room-temperature water, measured on an instrumented test bench in October 2026.
+scripts: 
+-->
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero__bg" aria-hidden="true"></div>
+  <div class="page-hero__scrim" aria-hidden="true"></div>
+  <div class="container page-hero__grid">
+    <div class="reveal">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Performance</span></nav>
+      <p class="eyebrow">Performance</p>
+      <h1>Measured on our <span class="blue">Atlanta test bench.</span></h1>
+      <p class="lead">One HyperKool plate removed 3.2 kW on room-temperature water. Try your own operating point below.</p>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics" aria-label="Key figures">
+  <div class="container metrics__grid">
+    <div class="metric hot reveal">
+      <span class="metric__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 36l6-24M24 36l6-24M34 36l6-24"/></svg></span>
+      <div><b>3.2<small>kW</small></b><span>Measured, one plate, Oct 2026</span></div>
+    </div>
+    <div class="metric reveal" style="--d:.06s">
+      <span class="metric__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="15"/><path d="M24 17v9l6 4M19 6h10"/></svg></span>
+      <div><b>2<small>hrs</small></b><span>Upload to CAD for approval</span></div>
+    </div>
+    <div class="metric reveal" style="--d:.12s">
+      <span class="metric__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h22v18H6zM28 20h8l6 6v6H28z"/><circle cx="14" cy="34" r="4" fill="#fff"/><circle cx="35" cy="34" r="4" fill="#fff"/></svg></span>
+      <div><b>4–6<small>wks</small></b><span>Approval to dispatch</span></div>
+    </div>
+    <div class="metric reveal" style="--d:.18s">
+      <span class="metric__icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10"/></svg></span>
+      <div><b>14</b><span>Patents filed</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="section section--surface" id="proof">
+  <div class="container proof">
+    <div class="reveal">
+      <p class="eyebrow">Bench trial · October 2026</p>
+      <div class="giant">3.2<small>kW</small></div>
+      <p class="lead">Removed by one HyperKool plate on room-temperature water, measured on our instrumented Atlanta test bench.</p>
+      <div class="cond">
+        <div><b>≈ 6 LPM</b><span>Flow</span></div>
+        <div><b>28.1 °C</b><span>Inlet</span></div>
+        <div><b>≈ 7.7 °C</b><span>Coolant rise*</span></div>
+      </div>
+      <p class="fine">*Calculated by energy balance at 3.2 kW and 6 LPM. Full data and test protocol are shared under NDA.</p>
+    </div>
+    <div class="calc reveal" style="--d:.08s">
+      <h3>Try your operating point</h3>
+      <p class="sub">Water-side energy balance for any heat load and flow.</p>
+      <div class="sl"><div class="top"><label for="c-p">Heat load</label><output id="o-p" for="c-p">3.2 kW</output></div><input type="range" id="c-p" min="0.5" max="6" step="0.1" value="3.2"></div>
+      <div class="sl"><div class="top"><label for="c-f">Flow</label><output id="o-f" for="c-f">6.0 LPM</output></div><input type="range" id="c-f" min="1" max="12" step="0.5" value="6"></div>
+      <div class="sl"><div class="top"><label for="c-t">Inlet</label><output id="o-t" for="c-t">28.1 °C</output></div><input type="range" id="c-t" min="15" max="45" step="0.1" value="28.1"></div>
+      <div class="readout"><div><b id="r-dt">7.7 °C</b><span>Rise</span></div><div class="hot"><b id="r-out">35.8 °C</b><span>Outlet</span></div></div>
+      <small>ΔT = P ÷ (ṁ · c<sub>p</sub>), water at ρ ≈ 997 kg/m³, c<sub>p</sub> ≈ 4.18 kJ/kg·K</small>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-band">
+  <div class="container">
+    <div class="final-cta reveal">
+      <div>
+        <h2>Thermals on your critical path? <span>Let's talk.</span></h2>
+        <p>Send your form factor today and have CAD for approval in 2 hours.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn--light" href="custom-plates.html#submit">Upload Your Form Factor <span class="arr">→</span></a>
+        <a class="btn btn--outline-light" href="contact.html">Contact Us</a>
+        <span class="mail">or call <a href="tel:+15189610342">+1 518-961-0342</a></span>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+rules_version = '2';
+
+// HyperKool site + admin.
+//  - Visitors may only CREATE a new form-factor query or contact message (validated, status "new").
+//  - Everything else (read, update, delete, products) is admin only.
+//  - Admin = the signed-in email/password account below.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'sjulapally@hayagreevaenergy.com'
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+    function d() { return request.resource.data; }
+    function str(f, max) { return d()[f] is string && d()[f].size() > 0 && d()[f].size() <= max; }
+    function optStr(f, max) { return !(f in d()) || (d()[f] is string && d()[f].size() <= max); }
+    function email() { return str('email', 200) && d().email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$'); }
+    function newPublic() { return d().status == 'new' && d().source == 'website' && d().createdAt == request.time; }
+
+    // Upload Form Factor enquiries
+    match /queries/{id} {
+      allow create: if isAdmin() || (
+        d().keys().hasOnly(['name','company','email','device','tdp','inlet','flow','qty','fileName','notes','status','source','createdAt'])
+        && str('name', 120) && str('company', 160) && email()
+        && optStr('device', 160) && optStr('tdp', 20) && optStr('inlet', 20) && optStr('flow', 20)
+        && optStr('qty', 40) && optStr('fileName', 260) && optStr('notes', 4000)
+        && newPublic());
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Contact Us messages and customers the team contacted
+    match /contacts/{id} {
+      allow create: if isAdmin() || (
+        d().keys().hasOnly(['name','company','email','phone','topic','message','status','source','createdAt'])
+        && str('name', 120) && email() && optStr('company', 160) && optStr('phone', 40)
+        && optStr('topic', 60) && str('message', 4000)
+        && newPublic());
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Product catalogue (admin records only)
+    match /products/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // Admin bookkeeping (e.g. "website products already imported")
+    match /meta/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

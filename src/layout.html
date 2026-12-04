@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="assets/cold-plate.webp">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v={{v}}">
+</head>
+<body class="page-{{slug}}">
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="index.html" aria-label="HyperKool by Hayagreeva — home"><img class="logo-img" src="assets/logo.jpg" width="584" height="180" alt="Hayagreeva HyperKool — Advanced Liquid Cooling"></a>
+    <nav class="nav" aria-label="Primary">
+{{nav}}
+    </nav>
+    <a class="btn btn--primary header-cta" href="custom-plates.html#submit">Upload Form Factor <span class="arr">→</span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMobile"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="nav-mobile" id="navMobile" aria-label="Mobile">
+{{nav}}
+    <a class="btn btn--primary" href="custom-plates.html#submit">Upload Form Factor <span class="arr">→</span></a>
+  </nav>
+</header>
+
+<main id="main">
+{{content}}
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div>
+        <a class="logo" href="index.html" aria-label="HyperKool home"><img class="logo-img" src="assets/logo.jpg" width="584" height="180" alt="Hayagreeva HyperKool" loading="lazy"></a>
+        <p class="footer-tagline">Custom cold plate design · GPU Cooling as a Service</p>
+      </div>
+      <div>
+        <h3 class="footer-heading">Offer</h3>
+        <ul class="footer-links"><li><a href="custom-plates.html">Custom Cold Plates</a></li><li><a href="custom-plates.html#submit">Upload Form Factor</a></li><li><a href="cooling-as-a-service.html">Cooling as a Service</a></li><li><a href="products.html">Products</a></li></ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Company</h3>
+        <ul class="footer-links"><li><a href="performance.html">Performance</a></li><li><a href="technology.html">Technology</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Hayagreeva Inc</h3>
+        <address>
+          <p>5715 Stables Way, Unit 104<br>Alpharetta, GA 30004, USA</p>
+          <p style="margin-top:.5rem"><a href="tel:+15189610342">+1 518-961-0342</a><br><a href="mailto:sjulapally@hayagreevaenergy.com">sjulapally@hayagreevaenergy.com</a></p>
+        </address>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <span>© 2026 Hayagreeva Inc. A Delaware corporation. · Sridhar Rao Julapally, CEO &amp; Founder · Praveen Kumar Gorakavi, Co-Founder · <a class="footer-admin" href="/admin" rel="nofollow">Admin Portal</a></span>
+      <a class="social" href="https://www.linkedin.com/company/hayagreeva-inc/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.040-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v={{v}}"></script>{{scripts}}
+</body>
+</html>

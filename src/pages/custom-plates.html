@@ -1,0 +1,119 @@
+<!--
+title: Custom Cold Plates — HyperKool by Hayagreeva
+description: Custom direct-to-chip cold plates designed around your board: CAD for approval in 2 hours, shipped in 4–6 weeks.
+scripts: 
+-->
+<!-- PAGE HERO -->
+<section class="page-hero page-hero--art">
+  <div class="page-hero__bg" aria-hidden="true"></div>
+  <div class="page-hero__scrim" aria-hidden="true"></div>
+  <div class="container page-hero__grid">
+    <div class="reveal">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Custom Plates</span></nav>
+      <p class="eyebrow">Custom cold plates</p>
+      <h1>Months of waiting, <span class="blue">cut to weeks.</span></h1>
+      <p class="lead">Custom cold plates usually take months, sometimes years. That locks out the teams that white-box racks for data centers worldwide. We built HyperKool for them.</p>
+      <div class="page-hero__ctas"><a class="btn btn--primary" href="#submit">Upload Your Form Factor <span class="arr">→</span></a><a class="btn btn--ghost" href="#process">How It Works <span class="arr">→</span></a></div>
+    </div>
+    <div class="page-hero__art reveal" style="--d:.1s">
+      <img src="assets/cold-plate.webp" width="1100" height="598" alt="HyperKool all-copper direct-to-chip cold plate">
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM: PROCESS -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="sec-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2 class="h2">Upload to dispatch <span class="soft">in four steps.</span></h2>
+    </div>
+    <div class="process">
+      <div class="step reveal"><span class="step__num">01</span><div class="step__t">0 h</div><h4>Upload</h4><p>Package, mounting, keep-outs, heat load.</p></div>
+      <div class="step reveal" style="--d:.06s"><span class="step__num">02</span><div class="step__t">2 h</div><h4>CAD for approval</h4><p>Ports, stack height and mounting fitted to your board.</p></div>
+      <div class="step reveal" style="--d:.12s"><span class="step__num">03</span><div class="step__t">Wk 1–5</div><h4>Build and test</h4><p>Machined, vacuum brazed, leak and flow tested.</p></div>
+      <div class="step reveal" style="--d:.18s"><span class="step__num">04</span><div class="step__t">Wk 4–6</div><h4>Dispatched</h4><p>With its pressure-drop and resistance test sheet.</p></div>
+    </div>
+    <div class="compare reveal" id="compare" aria-label="Lead time comparison">
+      <div class="compare__row"><span>Typical custom program</span><div class="track"><div class="fill them">months to years</div></div></div>
+      <div class="compare__row"><span>HyperKool</span><div class="track"><div class="fill us">2 h CAD · 4–6 weeks</div></div></div>
+    </div>
+    <div class="audience reveal">
+      <b>Built for</b>
+      <span class="chip">White-box server builders</span>
+      <span class="chip">Regional DC integrators</span>
+      <span class="chip">Neoclouds</span>
+      <span class="chip">Hardware startups and labs</span>
+    </div>
+  </div>
+</section>
+
+<!-- UPLOAD FORM -->
+<section class="section section--surface" id="submit">
+  <div class="container ff">
+    <div class="ff__copy reveal">
+      <p class="eyebrow">Upload your form factor</p>
+      <h2 class="h2">Tell us the chip. <span class="soft">We send the CAD.</span></h2>
+      <p class="lead">Fill in what you know. Our engineers will ask for anything missing. Files are kept under NDA on request.</p>
+      <ul class="ff__points">
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/></svg></span><div><b>CAD in 2 hours</b><span>Ports, stack height and mounting fitted to your board.</span></div></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h12v9H3zM15 10h4l2 3v3h-6"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></span><div><b>Shipped in 4–6 weeks</b><span>With its pressure-drop and resistance test sheet.</span></div></li>
+        <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></span><div><b>NDA on request</b><span>Your files stay confidential.</span></div></li>
+      </ul>
+    </div>
+    <form class="form-card reveal" id="ffForm" novalidate style="--d:.08s">
+      <input class="hp" id="f-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row2">
+        <div class="field"><label for="f-name">Name <em>*</em></label><input id="f-name" autocomplete="name" placeholder="Jane Rao"></div>
+        <div class="field"><label for="f-company">Company <em>*</em></label><input id="f-company" autocomplete="organization" placeholder="Acme Compute"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-email">Work email <em>*</em></label><input id="f-email" type="email" autocomplete="email" placeholder="jane@acme.com"></div>
+        <div class="field"><label for="f-device">Device or package</label><input id="f-device" placeholder="B200, MI300X, custom ASIC"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-tdp">Heat load per plate (W)</label><input id="f-tdp" inputmode="numeric" placeholder="1200"></div>
+        <div class="field"><label for="f-qty">Quantity</label><select id="f-qty"><option>Samples (1–10)</option><option>Pilot (10–100)</option><option>Rack scale (100–1,000)</option><option>1,000+</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="f-inlet">Coolant inlet (°C)</label><input id="f-inlet" inputmode="decimal" placeholder="30"></div>
+        <div class="field"><label for="f-flow">Flow per plate (LPM)</label><input id="f-flow" inputmode="decimal" placeholder="2–6"></div>
+      </div>
+      <label class="drop" id="drop" for="f-file">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+        <strong id="dropTitle">Drop your STEP, DXF or PDF</strong>
+        <span id="dropSub">or click to choose a file</span>
+        <input id="f-file" type="file" accept=".step,.stp,.dxf,.iges,.igs,.pdf,.zip">
+      </label>
+      <div class="field"><label for="f-notes">Notes</label><textarea id="f-notes" placeholder="Max stack height, mounting pattern, manifold spec…"></textarea></div>
+      <div class="form-foot">
+        <small>Your request goes straight to our engineers. You can email the file right after.</small>
+        <button class="btn btn--primary" type="submit" id="ffSubmit">Submit Request <span class="arr">→</span></button>
+      </div>
+      <div class="result" id="result" hidden>
+        <h4 id="resTitle">Ready to send</h4>
+        <p id="resText">Email this to us and attach <span id="resFile">your form factor file</span>. CAD comes back within 2 hours.</p>
+        <div class="copyline"><code id="mailAddr">enquiries@hayagreevaenergy.com</code><button type="button" class="btn btn--ghost btn--sm" id="copyAddr">Copy address</button></div>
+        <pre id="summary"></pre>
+        <div class="copyline"><button type="button" class="btn btn--primary btn--sm" id="copySum">Copy summary</button><a class="btn btn--ghost btn--sm" id="mailLink" href="mailto:enquiries@hayagreevaenergy.com">Open in email app</a></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-band">
+  <div class="container">
+    <div class="final-cta reveal">
+      <div>
+        <h2>Thermals on your critical path? <span>Let's talk.</span></h2>
+        <p>Send your form factor today and have CAD for approval in 2 hours.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn--light" href="custom-plates.html#submit">Upload Your Form Factor <span class="arr">→</span></a>
+        <a class="btn btn--outline-light" href="contact.html">Contact Us</a>
+        <span class="mail">or call <a href="tel:+15189610342">+1 518-961-0342</a></span>
+      </div>
+    </div>
+  </div>
+</section>

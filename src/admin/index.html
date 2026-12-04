@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HyperKool Admin</title>
+<link rel="icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css?v={{v}}">
+</head>
+<body>
+
+<div class="boot" id="boot"><span class="spinner" aria-label="Loading"></span></div>
+
+<!-- Sign in / not-allowed -->
+<section class="auth" id="auth" hidden>
+  <div class="auth__card">
+    <img class="auth__logo" src="/assets/logo.jpg" width="584" height="180" alt="Hayagreeva HyperKool">
+    <div id="authLogin">
+      <h1>Admin sign in</h1>
+      <p class="muted">Products, form-factor queries and customer contacts.</p>
+      <form id="loginForm" novalidate>
+        <label class="fld"><span>Email</span><input id="lgEmail" type="email" autocomplete="username" required></label>
+        <label class="fld"><span>Password</span><input id="lgPass" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn--primary btn--block" type="submit" id="lgBtn">Sign in</button>
+      </form>
+      <button class="linkbtn" type="button" id="forgotBtn">Forgot password?</button>
+    </div>
+    <div id="authDeny" hidden>
+      <h1>No admin access</h1>
+      <p class="muted">This account (<b id="denyEmail"></b>) isn't the HyperKool admin.</p>
+      <button class="btn btn--ghost btn--block" type="button" data-signout>Sign out</button>
+    </div>
+    <p class="auth__msg" id="authMsg" role="status" aria-live="polite"></p>
+  </div>
+  <a class="auth__back" href="/">← Back to website</a>
+</section>
+
+<!-- Admin app -->
+<div class="app" id="app" hidden>
+  <aside class="side" id="side">
+    <a class="side__logo" href="#dashboard"><img src="/assets/logo.jpg" width="584" height="180" alt="HyperKool"><span>Admin</span></a>
+    <nav class="side__nav" aria-label="Admin">
+      <a href="#dashboard" data-view="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></svg>Dashboard</a>
+      <a href="#queries" data-view="queries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>Form-factor queries<b class="count" data-count="queries"></b></a>
+      <a href="#contacts" data-view="contacts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 14.5a6.5 6.5 0 013.5 5.5"/></svg>Contacts<b class="count" data-count="contacts"></b></a>
+      <a href="#products" data-view="products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2.5l8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="M3.5 7.25L12 12l8.5-4.75M12 12v9.5"/></svg>Products</a>
+    </nav>
+    <div class="side__foot">
+      <a class="side__site" href="/" target="_blank" rel="noopener">View website ↗</a>
+      <div class="side__user"><span class="avatar" id="userAvatar"></span><span id="userEmail"></span></div>
+      <button class="btn btn--ghost btn--sm btn--block" type="button" data-signout>Sign out</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main class="main">
+    <header class="top">
+      <button class="iconbtn menu" type="button" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div><p class="top__eyebrow" id="viewEyebrow"></p><h1 id="viewTitle"></h1></div>
+      <div class="top__actions" id="viewActions"></div>
+    </header>
+    <div class="view" id="view"></div>
+  </main>
+</div>
+
+<!-- Detail drawer -->
+<div class="drawer-wrap" id="drawerWrap" hidden>
+  <div class="drawer-scrim" data-close></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" tabindex="-1"></aside>
+</div>
+
+<dialog class="modal" id="modal"></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script type="module" src="/admin/admin.js?v={{v}}"></script>
+</body>
+</html>
